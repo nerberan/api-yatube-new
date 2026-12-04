@@ -1,10 +1,22 @@
+from rest_framework.routers import DefaultRouter
+from rest_framework.authtoken import views
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from api.views import GroupViewSet, PostViewSet
+
+
+router = DefaultRouter()
+router.register('groups', GroupViewSet)
+router.register('posts', PostViewSet)
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include(router.urls)),
+    path('api-token-auth/', views.obtain_auth_token),
 ]
 
 
