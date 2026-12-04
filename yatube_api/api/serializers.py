@@ -1,6 +1,15 @@
 from rest_framework import serializers
 
-from posts.models import Group, Post
+from posts.models import Group, Post, Comment
+
+
+class CommentSerializer(serializers.ModelSerializer):
+    author = serializers.StringRelatedField(read_only=True)
+
+    class Meta:
+        model = Comment
+        fields = ('id', 'post', 'author', 'text', 'created')
+        read_only_fields = ('post',)
 
 
 class GroupSerializer(serializers.ModelSerializer):
